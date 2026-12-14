@@ -26,11 +26,10 @@ abstract class AuthService {
 /// CodeIgniter 4 REST API client for authentication.
 class ApiAuthService implements AuthService {
   ApiAuthService({
-    required TokenStorage tokenStorage,
+    required this._tokenStorage,
     http.Client? client,
     String? baseUrl,
-  })  : _tokenStorage = tokenStorage,
-        _client = client ?? http.Client(),
+  })  : _client = client ?? http.Client(),
         _baseUrl = baseUrl ?? AppConfig.apiBaseUrl;
 
   final TokenStorage _tokenStorage;
@@ -150,8 +149,7 @@ class ApiAuthService implements AuthService {
 
 /// Offline-capable mock authentication service used before CI4 backend wiring.
 class MockAuthService implements AuthService {
-  MockAuthService({required TokenStorage tokenStorage})
-      : _tokenStorage = tokenStorage;
+  MockAuthService({required this._tokenStorage});
 
   final TokenStorage _tokenStorage;
 

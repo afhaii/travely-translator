@@ -40,11 +40,10 @@ abstract class FavoriteService {
 /// CodeIgniter 4 REST API client for Favorite Phrases CRUD.
 class ApiFavoriteService implements FavoriteService {
   ApiFavoriteService({
-    required TokenStorage tokenStorage,
+    required this._tokenStorage,
     http.Client? client,
     String? baseUrl,
-  })  : _tokenStorage = tokenStorage,
-        _client = client ?? http.Client(),
+  })  : _client = client ?? http.Client(),
         _baseUrl = baseUrl ?? AppConfig.apiBaseUrl;
 
   final TokenStorage _tokenStorage;
