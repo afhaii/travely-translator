@@ -1,46 +1,61 @@
 import 'dart:convert';
+
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../models/user_model.dart';
 
-/// Persists authentication token and current user profile across sessions.
 class TokenStorage {
-  static const String _tokenKey = 'travely_auth_token';
-  static const String _userKey = 'travely_auth_user';
+  static const _vault = FlutterSecureStorage();
+  static const _key = 'travely_session_v2';
+
+  // Never reuse an unverified legacy token. Existing users sign in once.
+  Future<void> _removeLegacy() async {
+    final prefs = await SharedPreferences.getInstance();
+    for (final key in ['travely_auth_token', 'travely_auth_user']) {
+      if (prefs.containsKey(key)) await prefs.remove(key);
+    }
+  }
 
   Future<void> saveSession({
     required String token,
     required UserModel user,
   }) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_tokenKey, token);
-    await prefs.setString(_userKey, jsonEncode(user.toJson()));
+    await _removeLegacy();
+    await _vault.write(
+      key: _key,
+      value: jsonEncode({'token': token, 'user': user.toJson()}),
+    );
   }
 
-  Future<String?> readToken() async {
-    final prefs = await SharedPreferences.getInstance();
-    final token = prefs.getString(_tokenKey);
-    if (token == null || token.isEmpty) return null;
-    return token;
-  }
-
-  Future<UserModel?> readUser() async {
-    final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_userKey);
-    if (raw == null || raw.isEmpty) return null;
+  Future<Map<String, dynamic>?> _read() async {
+    await _removeLegacy();
+    final raw = await _vault.read(key: _key);
+    if (raw == null) return null;
     try {
-      final decoded = jsonDecode(raw);
-      if (decoded is Map<String, dynamic>) {
-        return UserModel.fromJson(decoded);
+      final data = jsonDecode(raw);
+      if (data is Map<String, dynamic> &&
+          data['token'] is String &&
+          (data['token'] as String).isNotEmpty &&
+          data['user'] is Map<String, dynamic>) {
+        return data;
       }
-    } catch (_) {
-      return null;
+    } on FormatException {
+      // Discard corrupted records.
     }
+    await clear();
     return null;
   }
 
+  Future<String?> readToken() async => (await _read())?['token'] as String?;
+
+  Future<UserModel?> readUser() async {
+    final data = await _read();
+    return data == null ? null : UserModel.fromJson(data['user']);
+  }
+
   Future<void> clear() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_tokenKey);
-    await prefs.remove(_userKey);
+    await _vault.delete(key: _key);
+    await _removeLegacy();
   }
 }

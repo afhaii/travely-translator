@@ -131,10 +131,10 @@ class ApiAuthService implements AuthService {
         return user;
       }
     } catch (_) {
-      // Fallback to cached user if API is temporarily offline during splash.
-      return _tokenStorage.readUser();
+      // Require server confirmation before restoring an authenticated route.
+      return null;
     }
-    return _tokenStorage.readUser();
+    return null;
   }
 
   Map<String, dynamic> _decodeMap(String source) {
