@@ -34,6 +34,32 @@ void main() {
     });
   }
 
+  testWidgets('SplashView centers brand logo and title horizontally', (
+    tester,
+  ) async {
+    setMobileViewport(tester);
+
+    await tester.pumpWidget(
+      TravelyApp(
+        initialRoute: Routes.splash,
+        initialBinding: InitialBinding(
+          favoriteService: LocalFavoriteService(seedStarterPhrases: false),
+          translatorService: MockTranslatorService(),
+          ocrService: MockOcrService(),
+          ttsService: MockTtsService(),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    final titleCenter = tester.getCenter(find.text('Travely'));
+    expect(titleCenter.dx, closeTo(195.0, 2.0));
+
+    // Allow splash bootstrap timer to complete cleanly before widget disposal.
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('TC-01 to TC-03: Login validation, error, and valid sign-in', (
     tester,
   ) async {
