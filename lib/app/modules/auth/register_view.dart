@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/status_banner.dart';
@@ -12,6 +13,7 @@ class RegisterView extends GetView<RegisterController> {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Scaffold(
       backgroundColor: AppColors.surfaceCream,
       appBar: AppBar(
@@ -40,13 +42,13 @@ class RegisterView extends GetView<RegisterController> {
                   const Center(child: TravelyLogoIcon(size: 58)),
                   const SizedBox(height: AppSpacing.md),
                   Text(
-                    'Buat akun Travely',
+                    'Mulai perjalananmu',
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   const SizedBox(height: AppSpacing.xs),
-                  const Text(
-                    'Simpan frasa penting untuk perjalananmu.',
+                  Text(
+                    'Buat akun untuk menyimpan frasa favorit.',
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 14, color: AppColors.mutedText),
                   ),
@@ -56,9 +58,15 @@ class RegisterView extends GetView<RegisterController> {
                   TextField(
                     key: const Key('register_name_field'),
                     controller: controller.nameController,
+                    style: _inputTextStyle,
+                    cursorColor: AppColors.accentOrange,
                     textCapitalization: TextCapitalization.words,
                     textInputAction: TextInputAction.next,
-                    decoration: const InputDecoration(hintText: 'Nama lengkap'),
+                    decoration: InputDecoration(
+                      hintText: 'Nama lengkap',
+                      prefixIcon: const Icon(Icons.person_outline_rounded),
+                      fillColor: AppColors.surfaceSoft,
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.md),
                   _fieldLabel('EMAIL'),
@@ -66,10 +74,14 @@ class RegisterView extends GetView<RegisterController> {
                   TextField(
                     key: const Key('register_email_field'),
                     controller: controller.emailController,
+                    style: _inputTextStyle,
+                    cursorColor: AppColors.accentOrange,
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.next,
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       hintText: 'nama@email.com',
+                      prefixIcon: const Icon(Icons.alternate_email_rounded),
+                      fillColor: AppColors.surfaceSoft,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.md),
@@ -79,10 +91,14 @@ class RegisterView extends GetView<RegisterController> {
                     () => TextField(
                       key: const Key('register_password_field'),
                       controller: controller.passwordController,
+                      style: _inputTextStyle,
+                      cursorColor: AppColors.accentOrange,
                       obscureText: controller.obscurePassword.value,
                       textInputAction: TextInputAction.next,
                       decoration: InputDecoration(
                         hintText: 'Minimal 8 karakter',
+                        prefixIcon: const Icon(Icons.lock_outline_rounded),
+                        fillColor: AppColors.surfaceSoft,
                         suffixIcon: IconButton(
                           tooltip: controller.obscurePassword.value
                               ? 'Tampilkan kata sandi'
@@ -104,11 +120,15 @@ class RegisterView extends GetView<RegisterController> {
                     () => TextField(
                       key: const Key('register_confirm_password_field'),
                       controller: controller.confirmPasswordController,
+                      style: _inputTextStyle,
+                      cursorColor: AppColors.accentOrange,
                       obscureText: controller.obscureConfirmation.value,
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => controller.register(),
                       decoration: InputDecoration(
                         hintText: 'Masukkan ulang kata sandi',
+                        prefixIcon: const Icon(Icons.lock_reset_rounded),
+                        fillColor: AppColors.surfaceSoft,
                         suffixIcon: IconButton(
                           tooltip: controller.obscureConfirmation.value
                               ? 'Tampilkan kata sandi'
@@ -149,14 +169,14 @@ class RegisterView extends GetView<RegisterController> {
                     child: Wrap(
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        const Text(
+                        Text(
                           'Sudah punya akun? ',
                           style: TextStyle(color: AppColors.mutedText),
                         ),
                         TextButton(
                           key: const Key('register_login_link'),
                           onPressed: Get.back,
-                          child: const Text(
+                          child: Text(
                             'Masuk',
                             style: TextStyle(
                               color: AppColors.accentOrange,
@@ -178,11 +198,17 @@ class RegisterView extends GetView<RegisterController> {
 
   Widget _fieldLabel(String text) => Text(
     text,
-    style: const TextStyle(
+    style: TextStyle(
       fontSize: 11,
       fontWeight: FontWeight.w700,
       letterSpacing: 0.6,
       color: AppColors.ink950,
     ),
+  );
+
+  TextStyle get _inputTextStyle => TextStyle(
+    color: AppColors.ink900,
+    fontSize: 16,
+    fontWeight: FontWeight.w500,
   );
 }

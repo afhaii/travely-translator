@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/status_banner.dart';
@@ -13,6 +14,7 @@ class TtsView extends GetView<TtsController> {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Scaffold(
       backgroundColor: AppColors.surfaceCream,
       body: SafeArea(
@@ -55,14 +57,14 @@ class TtsView extends GetView<TtsController> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const CircleAvatar(
+                          CircleAvatar(
                             radius: 4,
                             backgroundColor: AppColors.accentOrange,
                           ),
                           const SizedBox(width: 6),
                           Text(
                             playing ? 'Speaking' : 'Voice ready',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: AppColors.ink900,
@@ -79,7 +81,7 @@ class TtsView extends GetView<TtsController> {
                   style: Theme.of(context).textTheme.displayLarge,
                 ),
                 const SizedBox(height: AppSpacing.xs),
-                const Text(
+                Text(
                   'Listen once, then say it with confidence.',
                   style: TextStyle(fontSize: 15, color: AppColors.mutedText),
                 ),
@@ -115,7 +117,7 @@ class TtsView extends GetView<TtsController> {
                         controller.speakTranslated.value
                             ? 'TRANSLATED TO ${lang.name.toUpperCase()}'
                             : 'ORIGINAL (${lang.name.toUpperCase()})',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.6,
@@ -125,7 +127,7 @@ class TtsView extends GetView<TtsController> {
                       const SizedBox(height: 8),
                       Text(
                         controller.activeText,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 22,
                           height: 28 / 22,
                           fontWeight: FontWeight.w800,
@@ -137,7 +139,7 @@ class TtsView extends GetView<TtsController> {
                         const SizedBox(height: 8),
                         Text(
                           controller.sourceText.value,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14,
                             color: AppColors.mutedText,
                           ),
@@ -198,7 +200,7 @@ class TtsView extends GetView<TtsController> {
                               controller.speakTranslated.value
                                   ? 'Play translation'
                                   : 'Play original',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.surfaceWhite,
@@ -215,7 +217,7 @@ class TtsView extends GetView<TtsController> {
                             const SizedBox(height: 6),
                             Text(
                               playing ? 'SPEAKING NOW' : 'READY TO SPEAK',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: 0.6,
@@ -236,7 +238,7 @@ class TtsView extends GetView<TtsController> {
                   ),
                 ],
                 const SizedBox(height: AppSpacing.lg),
-                const Text(
+                Text(
                   'Playback speed',
                   style: TextStyle(
                     fontSize: 14,
@@ -314,6 +316,7 @@ class _TargetSwitchChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(

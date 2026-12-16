@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/travely_logo.dart';
@@ -11,6 +12,7 @@ class SplashView extends GetView<SplashController> {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     // Ensure controller lifecycle starts when view builds.
     controller;
 
@@ -27,7 +29,7 @@ class SplashView extends GetView<SplashController> {
               const Spacer(flex: 2),
               const TravelyLogoIcon(size: 72),
               const SizedBox(height: AppSpacing.lg),
-              const Text(
+              Text(
                 'Travely',
                 style: TextStyle(
                   fontSize: 40,
@@ -38,7 +40,7 @@ class SplashView extends GetView<SplashController> {
                 ),
               ),
               const SizedBox(height: 6),
-              const Text(
+              Text(
                 'TRANSLATOR',
                 style: TextStyle(
                   fontSize: 16,
@@ -48,13 +50,10 @@ class SplashView extends GetView<SplashController> {
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
-              const Text(
+              Text(
                 'Travel with words on your side.',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 15,
-                  color: AppColors.mutedText,
-                ),
+                style: TextStyle(fontSize: 15, color: AppColors.mutedText),
               ),
               const Spacer(flex: 3),
               Container(
@@ -67,7 +66,7 @@ class SplashView extends GetView<SplashController> {
                   borderRadius: AppRadius.pillAll,
                   border: Border.all(color: AppColors.surfaceBorder),
                 ),
-                child: const Row(
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     SizedBox(

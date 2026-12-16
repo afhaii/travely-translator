@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 import '../core/config/app_config.dart';
+import '../core/theme/theme_controller.dart';
 import '../data/services/auth_service.dart';
 import '../data/services/favorite_service.dart';
 import '../data/services/ocr_service.dart';
@@ -32,6 +33,7 @@ class InitialBinding extends Bindings {
 
   @override
   void dependencies() {
+    Get.put<ThemeController>(ThemeController(), permanent: true);
     final tokenStorage = Get.put<TokenStorage>(TokenStorage(), permanent: true);
 
     final resolvedAuth =

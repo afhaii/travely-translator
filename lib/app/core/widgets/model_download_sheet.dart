@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import 'travely_buttons.dart';
@@ -26,16 +27,15 @@ class ModelDownloadSheet extends StatelessWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
       ),
-      builder: (_) => ModelDownloadSheet(
-        languageName: languageName,
-        sizeMb: sizeMb,
-      ),
+      builder: (_) =>
+          ModelDownloadSheet(languageName: languageName, sizeMb: sizeMb),
     );
     return result ?? false;
   }
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return SafeArea(
       top: false,
       child: Padding(
@@ -60,7 +60,7 @@ class ModelDownloadSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.lg),
-            const Text(
+            Text(
               'One tiny download',
               style: TextStyle(
                 fontSize: 22,
@@ -72,7 +72,7 @@ class ModelDownloadSheet extends StatelessWidget {
             const SizedBox(height: AppSpacing.xs),
             Text(
               '$languageName translation works offline after the model is ready.',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14,
                 height: 20 / 14,
                 color: AppColors.mutedText,
@@ -90,7 +90,7 @@ class ModelDownloadSheet extends StatelessWidget {
               ),
               child: Text(
                 '$sizeMb MB download',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: AppColors.accentOrange,
@@ -106,7 +106,7 @@ class ModelDownloadSheet extends StatelessWidget {
             Center(
               child: TextButton(
                 onPressed: () => Navigator.of(context).pop(false),
-                child: const Text(
+                child: Text(
                   'Not now',
                   style: TextStyle(
                     fontSize: 13,

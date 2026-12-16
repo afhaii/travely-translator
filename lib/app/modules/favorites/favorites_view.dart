@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/confirmation_dialog.dart';
@@ -19,10 +20,8 @@ class FavoritesView extends GetView<FavoritesController> {
 
   @override
   Widget build(BuildContext context) {
-    final categories = [
-      FavoriteCategories.all,
-      ...FavoriteCategories.values,
-    ];
+    AppColors.syncWith(context);
+    final categories = [FavoriteCategories.all, ...FavoriteCategories.values];
 
     return SafeArea(
       bottom: false,
@@ -47,12 +46,16 @@ class FavoritesView extends GetView<FavoritesController> {
                   key: const Key('add_favorite_button'),
                   onTap: () => Get.toNamed(Routes.favoriteForm),
                   borderRadius: AppRadius.pillAll,
-                  child: const Padding(
+                  child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 14, vertical: 9),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.add_rounded, size: 17, color: AppColors.ink900),
+                        Icon(
+                          Icons.add_rounded,
+                          size: 17,
+                          color: AppColors.ink900,
+                        ),
                         SizedBox(width: 4),
                         Text(
                           'Add',
@@ -75,17 +78,17 @@ class FavoritesView extends GetView<FavoritesController> {
               onChanged: controller.setSearchQuery,
               decoration: InputDecoration(
                 hintText: 'Search saved phrases',
-                prefixIcon: const Icon(
+                prefixIcon: Icon(
                   Icons.search_rounded,
                   color: AppColors.mutedText,
                 ),
                 border: OutlineInputBorder(
                   borderRadius: AppRadius.pillAll,
-                  borderSide: const BorderSide(color: AppColors.surfaceBorder),
+                  borderSide: BorderSide(color: AppColors.surfaceBorder),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: AppRadius.pillAll,
-                  borderSide: const BorderSide(color: AppColors.surfaceBorder),
+                  borderSide: BorderSide(color: AppColors.surfaceBorder),
                 ),
               ),
             ),
@@ -105,7 +108,9 @@ class FavoritesView extends GetView<FavoritesController> {
                         ? (isAll ? AppColors.ink900 : AppColors.accentSoft)
                         : AppColors.surfaceSoft;
                     final fg = selected
-                        ? (isAll ? AppColors.surfaceWhite : AppColors.accentOrange)
+                        ? (isAll
+                              ? AppColors.surfaceWhite
+                              : AppColors.accentOrange)
                         : AppColors.ink950;
 
                     return GestureDetector(
@@ -162,7 +167,7 @@ class FavoritesView extends GetView<FavoritesController> {
             }),
             Obx(() {
               if (controller.isLoading.value) {
-                return const Padding(
+                return Padding(
                   padding: EdgeInsets.symmetric(vertical: AppSpacing.xxl),
                   child: Center(
                     child: CircularProgressIndicator(
@@ -191,7 +196,7 @@ class FavoritesView extends GetView<FavoritesController> {
                     borderRadius: AppRadius.lgAll,
                     border: Border.all(color: AppColors.surfaceBorder),
                   ),
-                  child: const Column(
+                  child: Column(
                     children: [
                       Icon(
                         Icons.search_off_rounded,
@@ -223,7 +228,7 @@ class FavoritesView extends GetView<FavoritesController> {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'Saved for the road',
                     style: TextStyle(
                       fontSize: 22,
@@ -234,10 +239,7 @@ class FavoritesView extends GetView<FavoritesController> {
                   const SizedBox(height: 2),
                   Text(
                     '${items.length} ${items.length == 1 ? 'phrase' : 'phrases'}',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: AppColors.mutedText,
-                    ),
+                    style: TextStyle(fontSize: 12, color: AppColors.mutedText),
                   ),
                   const SizedBox(height: AppSpacing.md),
                   ...items.map(
@@ -268,8 +270,7 @@ class FavoritesView extends GetView<FavoritesController> {
                           arguments: {'phrase': phrase},
                         ),
                         onDelete: () async {
-                          final confirmed =
-                              await TravelyConfirmationDialog.show(
+                          final confirmed = await TravelyConfirmationDialog.show(
                             context,
                             title: 'Delete this favorite?',
                             description:
@@ -310,6 +311,7 @@ class _FavoriteCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
@@ -333,7 +335,7 @@ class _FavoriteCard extends StatelessWidget {
                 ),
                 child: Text(
                   phrase.category,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
                     color: AppColors.accentOrange,
@@ -346,7 +348,7 @@ class _FavoriteCard extends StatelessWidget {
                 onPressed: onSpeak,
                 tooltip: 'Speak',
                 visualDensity: VisualDensity.compact,
-                icon: const Icon(
+                icon: Icon(
                   Icons.volume_up_outlined,
                   size: 19,
                   color: AppColors.ink950,
@@ -357,7 +359,7 @@ class _FavoriteCard extends StatelessWidget {
                 onPressed: onCopy,
                 tooltip: 'Copy',
                 visualDensity: VisualDensity.compact,
-                icon: const Icon(
+                icon: Icon(
                   Icons.copy_rounded,
                   size: 18,
                   color: AppColors.ink950,
@@ -368,7 +370,7 @@ class _FavoriteCard extends StatelessWidget {
                 onPressed: onEdit,
                 tooltip: 'Edit',
                 visualDensity: VisualDensity.compact,
-                icon: const Icon(
+                icon: Icon(
                   Icons.edit_outlined,
                   size: 18,
                   color: AppColors.ink950,
@@ -379,7 +381,7 @@ class _FavoriteCard extends StatelessWidget {
                 onPressed: onDelete,
                 tooltip: 'Delete',
                 visualDensity: VisualDensity.compact,
-                icon: const Icon(
+                icon: Icon(
                   Icons.delete_outline_rounded,
                   size: 19,
                   color: AppColors.statusError,
@@ -390,7 +392,7 @@ class _FavoriteCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             phrase.sourceText,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w500,
               color: AppColors.ink950,
@@ -399,7 +401,7 @@ class _FavoriteCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             phrase.translatedText,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 17,
               height: 22 / 17,
               fontWeight: FontWeight.w800,
@@ -409,7 +411,7 @@ class _FavoriteCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             '${phrase.sourceLanguage} → ${phrase.targetLanguage}',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w500,
               color: AppColors.mutedText,
@@ -427,6 +429,7 @@ class _EmptyFavoritesState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xl),
       child: Column(
@@ -434,18 +437,18 @@ class _EmptyFavoritesState extends StatelessWidget {
           Container(
             width: 112,
             height: 112,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.accentSoft,
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.star_border_rounded,
               size: 46,
               color: AppColors.accentOrange,
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          const Text(
+          Text(
             'Save your first phrase',
             textAlign: TextAlign.center,
             style: TextStyle(
@@ -455,7 +458,7 @@ class _EmptyFavoritesState extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.xs),
-          const Text(
+          Text(
             'Translate something useful and tap Save favorite. Your future self will thank you.',
             textAlign: TextAlign.center,
             style: TextStyle(

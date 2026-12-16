@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../core/config/app_config.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/confirmation_dialog.dart';
 import '../../core/widgets/travely_buttons.dart';
 import '../../core/widgets/travely_logo.dart';
+import '../../core/theme/theme_controller.dart';
 import '../auth/auth_controller.dart';
 
 /// About & Account screen matching `About — Team.png` and PRD FR-12 / FR-13.
@@ -17,10 +19,7 @@ class AboutView extends StatelessWidget {
       name: 'Muhammad Erge Fakhreza Nasution',
       role: 'ML Kit & Translator Logic',
     ),
-    (
-      name: 'Muhammad Nurradit Fatahillah',
-      role: 'Backend REST API & Database',
-    ),
+    (name: 'Muhammad Nurradit Fatahillah', role: 'Backend REST API & Database'),
     (
       name: 'Ahmad Fikri Hidayat Al Islami',
       role: 'Flutter UI, Favorites CRUD, Testing & Docs',
@@ -38,7 +37,9 @@ class AboutView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     final authController = Get.find<AuthController>();
+    final themeController = Get.find<ThemeController>();
 
     return SafeArea(
       bottom: false,
@@ -56,10 +57,39 @@ class AboutView extends StatelessWidget {
               title: 'About Travely',
               subtitle: 'A pocket guide for the words between here and there.',
             ),
+            const SizedBox(height: AppSpacing.md),
+            Obx(() {
+              final darkMode = themeController.isDark.value;
+              return Container(
+                decoration: BoxDecoration(
+                  color: AppColors.surfaceWhite,
+                  borderRadius: AppRadius.lgAll,
+                  border: Border.all(color: AppColors.surfaceBorder),
+                ),
+                child: SwitchListTile(
+                  key: const Key('theme_mode_switch'),
+                  value: darkMode,
+                  activeThumbColor: AppColors.accentOrange,
+                  onChanged: themeController.setDarkMode,
+                  secondary: Icon(
+                    darkMode
+                        ? Icons.dark_mode_outlined
+                        : Icons.light_mode_outlined,
+                    color: AppColors.accentOrange,
+                  ),
+                  title: Text(darkMode ? 'Tema gelap' : 'Tema terang'),
+                  subtitle: Text(
+                    darkMode
+                        ? 'Latar hitam dengan aksen jingga'
+                        : 'Latar putih dengan aksen jingga',
+                  ),
+                ),
+              );
+            }),
             const SizedBox(height: AppSpacing.lg),
             const TravelyLogoIcon(size: 56),
             const SizedBox(height: AppSpacing.md),
-            const Text(
+            Text(
               'Travely\nTranslator',
               style: TextStyle(
                 fontSize: 32,
@@ -70,7 +100,7 @@ class AboutView extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.xs),
-            const Text(
+            Text(
               'Translate a phrase, keep moving.',
               style: TextStyle(fontSize: 15, color: AppColors.mutedText),
             ),
@@ -86,7 +116,7 @@ class AboutView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'Built for real travel moments',
                     style: TextStyle(
                       fontSize: 17,
@@ -95,7 +125,7 @@ class AboutView extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xs),
-                  const Text(
+                  Text(
                     'Travely uses automatic language detection, on-device translation, OCR text capture, and Text-to-Speech to help travelers ask, understand, and save essential phrases.',
                     style: TextStyle(
                       fontSize: 14,
@@ -113,7 +143,7 @@ class AboutView extends StatelessWidget {
                       color: AppColors.accentSoft,
                       borderRadius: AppRadius.pillAll,
                     ),
-                    child: const Text(
+                    child: Text(
                       AppConfig.appVersion,
                       style: TextStyle(
                         fontSize: 12,
@@ -126,7 +156,7 @@ class AboutView extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.lg),
-            const Text(
+            Text(
               'Project team',
               style: TextStyle(
                 fontSize: 18,
@@ -154,7 +184,7 @@ class AboutView extends StatelessWidget {
                     children: [
                       Text(
                         member.name,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: AppColors.ink900,
@@ -163,7 +193,7 @@ class AboutView extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         member.role,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           color: AppColors.mutedText,
                         ),
@@ -174,7 +204,7 @@ class AboutView extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.lg),
-            const Text(
+            Text(
               'Technology stack',
               style: TextStyle(
                 fontSize: 18,
@@ -199,7 +229,7 @@ class AboutView extends StatelessWidget {
                       ),
                       child: Text(
                         tech,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: AppColors.ink950,
@@ -223,7 +253,7 @@ class AboutView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'ACCOUNT',
                       style: TextStyle(
                         fontSize: 11,
@@ -235,7 +265,7 @@ class AboutView extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       user?.name ?? 'Traveler',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
                         color: AppColors.ink900,
@@ -243,7 +273,7 @@ class AboutView extends StatelessWidget {
                     ),
                     Text(
                       user?.email ?? 'Not signed in',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         color: AppColors.mutedText,
                       ),
@@ -259,8 +289,7 @@ class AboutView extends StatelessWidget {
                         final confirmed = await TravelyConfirmationDialog.show(
                           context,
                           title: 'Log out of Travely?',
-                          description:
-                              'You will need to sign in again to sync your favorite phrases.',
+                          description: 'You will need to sign in again to sync your favorite phrases.',
                           confirmLabel: 'Log out',
                           footnote: null,
                         );
