@@ -38,6 +38,12 @@ android {
     }
 }
 
+dependencies {
+    // Extra ML Kit OCR scripts used for Japanese and Korean travel signage.
+    implementation("com.google.mlkit:text-recognition-japanese:16.0.1")
+    implementation("com.google.mlkit:text-recognition-korean:16.0.1")
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
