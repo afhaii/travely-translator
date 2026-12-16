@@ -21,7 +21,7 @@ class AppConfig {
 
   static const bool useMockMl = bool.fromEnvironment(
     'USE_MOCK_ML',
-    defaultValue: true,
+    defaultValue: false,
   );
 
   static const Duration apiTimeout = Duration(seconds: 12);
