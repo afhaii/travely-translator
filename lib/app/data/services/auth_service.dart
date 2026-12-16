@@ -13,6 +13,12 @@ class AuthSession {
 
 /// Authentication service contract matching PRD Section 9.1 (`/api/auth/*`).
 abstract class AuthService {
+  Future<AuthSession> register({
+    required String name,
+    required String email,
+    required String password,
+  });
+
   Future<AuthSession> login({
     required String email,
     required String password,
@@ -35,6 +41,55 @@ class ApiAuthService implements AuthService {
   final TokenStorage _tokenStorage;
   final http.Client _client;
   final String _baseUrl;
+
+  @override
+  Future<AuthSession> register({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    try {
+      final response = await _client
+          .post(
+            Uri.parse('$_baseUrl/api/auth/register'),
+            headers: const {'Content-Type': 'application/json'},
+            body: jsonEncode({
+              'name': name.trim(),
+              'email': email.trim(),
+              'password': password,
+            }),
+          )
+          .timeout(AppConfig.apiTimeout);
+
+      final body = _decodeMap(response.body);
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final data = (body['data'] as Map<String, dynamic>?) ?? body;
+        final token = (data['token'] as String?) ?? '';
+        final userMap = (data['user'] as Map<String, dynamic>?) ?? data;
+        if (token.isEmpty) {
+          throw const AppException('Invalid registration response.');
+        }
+        final user = UserModel.fromJson(userMap);
+        await _tokenStorage.saveSession(token: token, user: user);
+        return AuthSession(token: token, user: user);
+      }
+
+      if (response.statusCode == 409 || response.statusCode == 422) {
+        throw AppException(
+          (body['message'] as String?) ?? 'Email is already registered.',
+        );
+      }
+
+      throw AppException(
+        (body['message'] as String?) ??
+            'Registration failed (HTTP ${response.statusCode}).',
+      );
+    } on AppException {
+      rethrow;
+    } catch (_) {
+      throw const NetworkException();
+    }
+  }
 
   @override
   Future<AuthSession> login({
@@ -153,8 +208,42 @@ class MockAuthService implements AuthService {
 
   final TokenStorage _tokenStorage;
 
+  static final Map<String, ({String password, UserModel user})> _accounts = {};
+  static int _nextUserId = 3;
+
   static const String demoEmail = 'traveler@travely.app';
   static const String demoPassword = 'travely123';
+
+  @override
+  Future<AuthSession> register({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    await Future<void>.delayed(const Duration(milliseconds: 250));
+    final normalizedEmail = email.trim().toLowerCase();
+    if (normalizedEmail == demoEmail ||
+        normalizedEmail == 'erge@travely.app' ||
+        _accounts.containsKey(normalizedEmail)) {
+      throw const AppException('Email is already registered.');
+    }
+
+    final now = DateTime.now();
+    final user = UserModel(
+      id: _nextUserId++,
+      name: name.trim(),
+      email: normalizedEmail,
+      createdAt: now,
+      updatedAt: now,
+    );
+    _accounts[normalizedEmail] = (password: password, user: user);
+    final session = AuthSession(
+      token: 'mock-jwt-token-user-${user.id}',
+      user: user,
+    );
+    await _tokenStorage.saveSession(token: session.token, user: user);
+    return session;
+  }
 
   @override
   Future<AuthSession> login({
@@ -186,6 +275,17 @@ class MockAuthService implements AuthService {
       const token = 'mock-jwt-token-user-2';
       await _tokenStorage.saveSession(token: token, user: user);
       return AuthSession(token: token, user: user);
+    }
+
+    final registeredAccount = _accounts[normalized];
+    if (registeredAccount != null &&
+        registeredAccount.password == password) {
+      final session = AuthSession(
+        token: 'mock-jwt-token-user-${registeredAccount.user.id}',
+        user: registeredAccount.user,
+      );
+      await _tokenStorage.saveSession(token: session.token, user: session.user);
+      return session;
     }
 
     throw const AppException(

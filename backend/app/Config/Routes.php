@@ -1,5 +1,6 @@
 <?php
 $routes->get('/', 'Api::index');
+$routes->post('api/auth/register', 'AuthController::register');
 $routes->post('api/auth/login', 'AuthController::login');
 
 $routes->group('api', ['filter' => 'travelyAuth'], static function ($routes) {

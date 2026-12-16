@@ -26,10 +26,11 @@ Alternatif dari terminal, jalankan `node Tes.mjs` untuk menguji pemisahan data d
 
 ## Kontrak HTTP
 
-Kirim Accept dan Content-Type application/json. Semua rute di bawah kecuali login memerlukan `Authorization: Bearer <token>`. Token berupa 64 karakter heksadesimal acak dan berlaku 24 jam sejak login. Server hanya menyimpan hash SHA-256. Logout mencabut sesi yang sedang digunakan. Gunakan UTC untuk membaca created_at dan updated_at.
+Kirim Accept dan Content-Type application/json. Semua rute di bawah kecuali login dan register memerlukan `Authorization: Bearer <token>`. Token berupa 64 karakter heksadesimal acak dan berlaku 24 jam sejak login atau registrasi. Server hanya menyimpan hash SHA-256. Logout mencabut sesi yang sedang digunakan. Gunakan UTC untuk membaca created_at dan updated_at.
 
 | Metode dan rute | Body | Respons sukses |
 |---|---|---|
+| POST /api/auth/register | name, email, password | 201 - data.token dan data.user |
 | POST /api/auth/login | email, password | 200 · data.token dan data.user |
 | GET /api/auth/me | — | 200 · data berisi profil tanpa password |
 | POST /api/auth/logout | — | 200 · {"message":"Logged out"} |
@@ -38,6 +39,10 @@ Kirim Accept dan Content-Type application/json. Semua rute di bawah kecuali logi
 | POST /api/favorites | Lima kolom frasa | 201 · data berisi frasa baru |
 | PUT /api/favorites/{id} | Lima kolom frasa lengkap | 200 · data berisi perubahan |
 | DELETE /api/favorites/{id} | — | 200 · {"message":"Deleted"} |
+
+### Registrasi
+
+Lihat [registrasi](REGISTER.md) untuk payload, respons, dan tes.
 
 ### Login
 

@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 import '../modules/auth/login_view.dart';
+import '../modules/auth/register_controller.dart';
+import '../modules/auth/register_view.dart';
 import '../modules/favorites/favorite_form_view.dart';
 import '../modules/main_nav/main_nav_controller.dart';
 import '../modules/main_nav/main_nav_view.dart';
@@ -30,6 +32,15 @@ class AppPages {
     GetPage(
       name: Routes.login,
       page: () => const LoginView(),
+    ),
+    GetPage(
+      name: Routes.register,
+      page: () => const RegisterView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut<RegisterController>(
+          () => RegisterController(authService: Get.find()),
+        );
+      }),
     ),
     GetPage(
       name: Routes.main,

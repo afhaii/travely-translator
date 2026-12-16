@@ -40,6 +40,37 @@ flutter run --dart-define=USE_MOCK_API=false --dart-define=API_BASE_URL=http://1
 
 ## 2. Authentication Endpoints
 
+### `POST /api/auth/register`
+Membuat akun baru dan langsung memulai sesi 24 jam. Lihat [panduan registrasi](REGISTER.md). Backend harus memvalidasi email unik dan menyimpan kata sandi
+dengan password hashing yang aman (jangan menyimpan kata sandi mentah).
+
+Request:
+```json
+{
+  "name": "Traveler Name",
+  "email": "traveler@example.com",
+  "password": "minimum-8-characters"
+}
+```
+
+Response `201 Created` menggunakan bentuk session yang sama dengan login:
+```json
+{
+  "data": {
+    "token": "<jwt-or-bearer-token>",
+    "user": {
+      "id": 2,
+      "name": "Traveler Name",
+      "email": "traveler@example.com",
+      "created_at": "2026-12-16T00:00:00Z"
+    }
+  }
+}
+```
+
+Email yang sudah digunakan sebaiknya mengembalikan `409 Conflict` (atau `422`
+untuk validasi) dengan body `{ "message": "Email is already registered." }`.
+
 ### `POST /api/auth/login`
 Request:
 ```json

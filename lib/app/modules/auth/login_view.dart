@@ -6,6 +6,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/status_banner.dart';
 import '../../core/widgets/travely_buttons.dart';
 import '../../core/widgets/travely_logo.dart';
+import '../../routes/app_routes.dart';
 import 'auth_controller.dart';
 
 /// Email & Password login screen aligned with PRD FR-01 and `travely-login.png`.
@@ -184,6 +185,29 @@ class LoginView extends GetView<AuthController> {
                       ),
                     ),
                   ],
+                  const SizedBox(height: AppSpacing.md),
+                  Center(
+                    child: Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        const Text(
+                          'Belum punya akun? ',
+                          style: TextStyle(color: AppColors.mutedText),
+                        ),
+                        TextButton(
+                          key: const Key('login_register_link'),
+                          onPressed: () => Get.toNamed(Routes.register),
+                          child: const Text(
+                            'Daftar',
+                            style: TextStyle(
+                              color: AppColors.accentOrange,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),

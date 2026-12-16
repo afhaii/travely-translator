@@ -2,7 +2,7 @@ name: travely
 description: "Travely Translator — Travel phrase translator with automatic language detection, OCR, TTS, and favorite phrases."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
 # The following defines the version and build number for your application.
 # A version number is three numbers separated by dots, like 1.2.43
@@ -35,6 +35,11 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   flutter_svg: ^2.6.0
+  google_mlkit_language_id: ^1.0.3
+  google_mlkit_text_recognition: ^1.0.3
+  google_mlkit_translation: ^1.0.3
+  image_picker: ^1.2.4
+  flutter_tts: ^4.2.5
   get: ^4.7.3
   http: ^1.7.0
   shared_preferences: ^2.5.6
@@ -56,7 +61,6 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
-
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.

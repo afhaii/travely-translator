@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+
 import '../core/config/app_config.dart';
 import '../data/services/auth_service.dart';
 import '../data/services/favorite_service.dart';
@@ -7,6 +8,8 @@ import '../data/services/token_storage.dart';
 import '../data/services/translator_service.dart';
 import '../data/services/tts_service.dart';
 import '../modules/auth/auth_controller.dart';
+import '../data/services/google_mlkit_translator_service.dart';
+import '../data/services/google_mlkit_ocr_service.dart';
 
 /// Registers app-wide services and persistent auth controller.
 ///
@@ -31,24 +34,33 @@ class InitialBinding extends Bindings {
   void dependencies() {
     final tokenStorage = Get.put<TokenStorage>(TokenStorage(), permanent: true);
 
-    final resolvedAuth = authService ??
+    final resolvedAuth =
+        authService ??
         (AppConfig.useMockBackend
             ? MockAuthService(tokenStorage: tokenStorage)
             : ApiAuthService(tokenStorage: tokenStorage));
     Get.put<AuthService>(resolvedAuth, permanent: true);
 
-    final resolvedFavorites = favoriteService ??
+    final resolvedTranslator =
+        translatorService ??
+        (AppConfig.useMockMl
+            ? MockTranslatorService()
+            : GoogleMlKitTranslatorService());
+
+    Get.put<TranslatorService>(resolvedTranslator, permanent: true);
+
+    final resolvedFavorites =
+        favoriteService ??
         (AppConfig.useMockBackend
             ? LocalFavoriteService()
             : ApiFavoriteService(tokenStorage: tokenStorage));
     Get.put<FavoriteService>(resolvedFavorites, permanent: true);
 
-    Get.put<TranslatorService>(
-      translatorService ?? MockTranslatorService(),
-      permanent: true,
-    );
-    Get.put<OcrService>(ocrService ?? MockOcrService(), permanent: true);
-    Get.put<TtsService>(ttsService ?? MockTtsService(), permanent: true);
+    final resolvedOcr =
+        ocrService ??
+        (AppConfig.useMockMl ? MockOcrService() : GoogleMlKitOcrService());
+    Get.put<OcrService>(resolvedOcr, permanent: true);
+    Get.put<TtsService>(ttsService ?? FlutterTtsService(), permanent: true);
 
     Get.put<AuthController>(
       AuthController(authService: Get.find()),

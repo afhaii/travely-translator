@@ -19,5 +19,10 @@ class AppConfig {
     defaultValue: 'http://10.0.2.2:8080',
   );
 
+  static const bool useMockMl = bool.fromEnvironment(
+    'USE_MOCK_ML',
+    defaultValue: true,
+  );
+
   static const Duration apiTimeout = Duration(seconds: 12);
 }

@@ -1,15 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../data/models/language_model.dart';
 import '../../data/services/ocr_service.dart';
 import '../../data/services/translator_service.dart';
 import '../translator/translator_controller.dart';
 
 class OcrController extends GetxController {
-  OcrController({
-    required this._ocrService,
-    required this._translatorService,
-  });
+  OcrController({required this._ocrService, required this._translatorService});
 
   final OcrService _ocrService;
   final TranslatorService _translatorService;
@@ -29,7 +27,12 @@ class OcrController extends GetxController {
 
     try {
       final result = await _ocrService.scanText(source);
-      if (result == null || result.extractedText.trim().isEmpty) {
+      if (result == null) {
+        // The user cancelled the camera/gallery picker; keep the current text.
+        statusLabel.value = 'Ready';
+        return;
+      }
+      if (result.extractedText.trim().isEmpty) {
         statusLabel.value = 'No text found';
         errorMessage.value =
             'No readable text detected in this image. Try another photo.';
@@ -43,8 +46,8 @@ class OcrController extends GetxController {
         result.extractedText,
       );
       if (detected.isSupported) {
-        detectedLanguageName.value =
-            LanguageModel.byCode(detected.languageCode).name;
+        detectedLanguageName.value = LanguageModel.byCode(detected.languageCode)
+            .name;
       }
       statusLabel.value = 'Text detected';
     } catch (_) {
