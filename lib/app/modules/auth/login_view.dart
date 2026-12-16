@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../core/config/app_config.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -15,6 +16,7 @@ class LoginView extends GetView<AuthController> {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Scaffold(
       backgroundColor: AppColors.surfaceCream,
       body: SafeArea(
@@ -31,47 +33,45 @@ class LoginView extends GetView<AuthController> {
                 children: [
                   const Center(child: TravelyLogoIcon(size: 64)),
                   const SizedBox(height: AppSpacing.md),
-                  const Text(
-                    'Travely Translator',
+                  Text(
+                    'TRAVELY',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 24,
+                      fontSize: 14,
                       fontWeight: FontWeight.w800,
-                      letterSpacing: -0.5,
-                      color: AppColors.ink900,
+                      letterSpacing: 2.2,
+                      color: AppColors.accentOrange,
                     ),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
-                    'Save your words for every next stop.',
+                  Text(
+                    'TRAVEL PHRASEBOOK',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.2,
                       color: AppColors.mutedText,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.xl),
-                  const Text(
-                    'Welcome back.',
+                  Text(
+                    'Selamat datang kembali',
                     style: TextStyle(
-                      fontSize: 30,
-                      height: 34 / 30,
+                      fontSize: 28,
+                      height: 34 / 28,
                       fontWeight: FontWeight.w800,
                       letterSpacing: -0.7,
                       color: AppColors.ink900,
                     ),
                   ),
                   const SizedBox(height: 6),
-                  const Text(
-                    'Log in to keep favorites in sync.',
-                    style: TextStyle(
-                      fontSize: 15,
-                      color: AppColors.mutedText,
-                    ),
+                  Text(
+                    'Masuk untuk menyimpan frasa favoritmu.',
+                    style: TextStyle(fontSize: 15, color: AppColors.mutedText),
                   ),
                   const SizedBox(height: AppSpacing.lg),
-                  const Text(
+                  Text(
                     'EMAIL ADDRESS',
                     style: TextStyle(
                       fontSize: 11,
@@ -84,14 +84,22 @@ class LoginView extends GetView<AuthController> {
                   TextField(
                     key: const Key('login_email_field'),
                     controller: controller.emailController,
+                    style: TextStyle(
+                      color: AppColors.ink900,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    cursorColor: AppColors.accentOrange,
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.next,
-                    decoration: const InputDecoration(
-                      hintText: 'you@example.com',
+                    decoration: InputDecoration(
+                      hintText: 'nama@email.com',
+                      prefixIcon: Icon(Icons.alternate_email_rounded),
+                      fillColor: AppColors.surfaceSoft,
                     ),
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  const Text(
+                  Text(
                     'PASSWORD',
                     style: TextStyle(
                       fontSize: 11,
@@ -105,17 +113,25 @@ class LoginView extends GetView<AuthController> {
                     () => TextField(
                       key: const Key('login_password_field'),
                       controller: controller.passwordController,
+                      style: TextStyle(
+                        color: AppColors.ink900,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      cursorColor: AppColors.accentOrange,
                       obscureText: controller.obscurePassword.value,
                       textInputAction: TextInputAction.done,
                       onSubmitted: (_) => controller.login(),
                       decoration: InputDecoration(
-                        hintText: '••••••••',
+                        hintText: 'Masukkan kata sandi',
+                        prefixIcon: const Icon(Icons.lock_outline_rounded),
+                        fillColor: AppColors.surfaceSoft,
                         suffixIcon: TextButton(
                           key: const Key('login_password_toggle'),
                           onPressed: controller.togglePasswordVisibility,
                           child: Text(
                             controller.obscurePassword.value ? 'SHOW' : 'HIDE',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: AppColors.accentOrange,
@@ -132,12 +148,13 @@ class LoginView extends GetView<AuthController> {
                         Checkbox(
                           value: controller.rememberMe.value,
                           activeColor: AppColors.accentOrange,
+                          checkColor: AppColors.ink900,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(5),
                           ),
                           onChanged: controller.toggleRememberMe,
                         ),
-                        const Text(
+                        Text(
                           'Keep me signed in',
                           style: TextStyle(
                             fontSize: 13,
@@ -163,7 +180,7 @@ class LoginView extends GetView<AuthController> {
                   Obx(
                     () => TravelyPrimaryButton(
                       key: const Key('login_submit_button'),
-                      label: 'Log in',
+                      label: 'Masuk',
                       isLoading: controller.isLoading.value,
                       onPressed: controller.login,
                     ),
@@ -174,8 +191,8 @@ class LoginView extends GetView<AuthController> {
                       child: TextButton(
                         key: const Key('login_demo_fill_button'),
                         onPressed: controller.fillDemoCredentials,
-                        child: const Text(
-                          'Use demo account (traveler@travely.app)',
+                        child: Text(
+                          'Gunakan akun demo (traveler@travely.app)',
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -190,14 +207,14 @@ class LoginView extends GetView<AuthController> {
                     child: Wrap(
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
-                        const Text(
+                        Text(
                           'Belum punya akun? ',
                           style: TextStyle(color: AppColors.mutedText),
                         ),
                         TextButton(
                           key: const Key('login_register_link'),
                           onPressed: () => Get.toNamed(Routes.register),
-                          child: const Text(
+                          child: Text(
                             'Daftar',
                             style: TextStyle(
                               color: AppColors.accentOrange,

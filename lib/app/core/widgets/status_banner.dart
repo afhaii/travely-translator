@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 
@@ -21,30 +22,28 @@ class StatusBanner extends StatelessWidget {
     required String title,
     String? message,
     VoidCallback? onClose,
-  }) =>
-      StatusBanner(
-        key: key,
-        title: title,
-        message: message,
-        tone: BannerTone.success,
-        icon: Icons.check_rounded,
-        onClose: onClose,
-      );
+  }) => StatusBanner(
+    key: key,
+    title: title,
+    message: message,
+    tone: BannerTone.success,
+    icon: Icons.check_rounded,
+    onClose: onClose,
+  );
 
   factory StatusBanner.error({
     Key? key,
     required String title,
     String? message,
     VoidCallback? onClose,
-  }) =>
-      StatusBanner(
-        key: key,
-        title: title,
-        message: message,
-        tone: BannerTone.error,
-        icon: Icons.error_outline_rounded,
-        onClose: onClose,
-      );
+  }) => StatusBanner(
+    key: key,
+    title: title,
+    message: message,
+    tone: BannerTone.error,
+    icon: Icons.error_outline_rounded,
+    onClose: onClose,
+  );
 
   final String title;
   final String? message;
@@ -54,8 +53,12 @@ class StatusBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     final (Color bg, Color fg) = switch (tone) {
-      BannerTone.success => (AppColors.statusSuccessSoft, AppColors.statusSuccess),
+      BannerTone.success => (
+        AppColors.statusSuccessSoft,
+        AppColors.statusSuccess,
+      ),
       BannerTone.error => (AppColors.statusErrorSoft, AppColors.statusError),
       BannerTone.info => (AppColors.accentSoft, AppColors.accentOrange),
     };
@@ -66,10 +69,7 @@ class StatusBanner extends StatelessWidget {
         horizontal: AppSpacing.md,
         vertical: AppSpacing.sm + 2,
       ),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: AppRadius.mdAll,
-      ),
+      decoration: BoxDecoration(color: bg, borderRadius: AppRadius.mdAll),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -96,7 +96,7 @@ class StatusBanner extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     message!,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       height: 17 / 12,
                       fontWeight: FontWeight.w500,

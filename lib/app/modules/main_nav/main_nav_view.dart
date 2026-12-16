@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/travely_bottom_nav.dart';
 import '../about/about_view.dart';
@@ -13,16 +14,13 @@ class MainNavView extends GetView<MainNavController> {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Scaffold(
       backgroundColor: AppColors.surfaceCream,
       body: Obx(
         () => IndexedStack(
           index: controller.currentIndex.value,
-          children: const [
-            TranslatorView(),
-            FavoritesView(),
-            AboutView(),
-          ],
+          children: const [TranslatorView(), FavoritesView(), AboutView()],
         ),
       ),
       bottomNavigationBar: Obx(

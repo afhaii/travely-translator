@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../data/models/language_model.dart';
@@ -24,6 +25,7 @@ class _LanguageSelectionViewState extends State<LanguageSelectionView> {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     final args = (Get.arguments as Map<String, dynamic>?) ?? {};
     final isSource = (args['isSource'] as bool?) ?? false;
     final selectedCode = (args['selectedCode'] as String?) ?? 'en';
@@ -62,7 +64,7 @@ class _LanguageSelectionViewState extends State<LanguageSelectionView> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'Choose a language',
                           style: TextStyle(
                             fontSize: 22,
@@ -72,7 +74,7 @@ class _LanguageSelectionViewState extends State<LanguageSelectionView> {
                         ),
                         Text(
                           isSource ? 'Source language' : 'Target language',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
                             color: AppColors.mutedText,
                           ),
@@ -91,17 +93,17 @@ class _LanguageSelectionViewState extends State<LanguageSelectionView> {
                 onChanged: (value) => setState(() => _query = value),
                 decoration: InputDecoration(
                   hintText: 'Search language',
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.search_rounded,
                     color: AppColors.mutedText,
                   ),
                   border: OutlineInputBorder(
                     borderRadius: AppRadius.pillAll,
-                    borderSide: const BorderSide(color: AppColors.surfaceBorder),
+                    borderSide: BorderSide(color: AppColors.surfaceBorder),
                   ),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: AppRadius.pillAll,
-                    borderSide: const BorderSide(color: AppColors.surfaceBorder),
+                    borderSide: BorderSide(color: AppColors.surfaceBorder),
                   ),
                 ),
               ),
@@ -112,7 +114,7 @@ class _LanguageSelectionViewState extends State<LanguageSelectionView> {
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
                 children: [
                   if (suggested.isNotEmpty) ...[
-                    const Text(
+                    Text(
                       'Suggested',
                       style: TextStyle(
                         fontSize: 16,
@@ -123,7 +125,9 @@ class _LanguageSelectionViewState extends State<LanguageSelectionView> {
                     const SizedBox(height: AppSpacing.sm),
                     ...suggested.map(
                       (lang) => Padding(
-                        padding: const EdgeInsets.only(bottom: AppSpacing.xs + 2),
+                        padding: const EdgeInsets.only(
+                          bottom: AppSpacing.xs + 2,
+                        ),
                         child: _LanguageRow(
                           language: lang,
                           selected: lang.code == selectedCode,
@@ -137,7 +141,7 @@ class _LanguageSelectionViewState extends State<LanguageSelectionView> {
                     const SizedBox(height: AppSpacing.md),
                   ],
                   if (others.isNotEmpty) ...[
-                    const Text(
+                    Text(
                       'All languages',
                       style: TextStyle(
                         fontSize: 16,
@@ -148,7 +152,9 @@ class _LanguageSelectionViewState extends State<LanguageSelectionView> {
                     const SizedBox(height: AppSpacing.sm),
                     ...others.map(
                       (lang) => Padding(
-                        padding: const EdgeInsets.only(bottom: AppSpacing.xs + 2),
+                        padding: const EdgeInsets.only(
+                          bottom: AppSpacing.xs + 2,
+                        ),
                         child: _LanguageRow(
                           language: lang,
                           selected: lang.code == selectedCode,
@@ -184,6 +190,7 @@ class _LanguageRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Material(
       color: AppColors.surfaceWhite,
       borderRadius: AppRadius.mdAll,
@@ -198,7 +205,9 @@ class _LanguageRow extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: AppRadius.mdAll,
             border: Border.all(
-              color: selected ? AppColors.accentOrange : AppColors.surfaceBorder,
+              color: selected
+                  ? AppColors.accentOrange
+                  : AppColors.surfaceBorder,
               width: selected ? 1.5 : 1,
             ),
           ),
@@ -218,7 +227,7 @@ class _LanguageRow extends StatelessWidget {
                   children: [
                     Text(
                       language.nativeName,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
                         color: AppColors.ink900,
@@ -226,7 +235,7 @@ class _LanguageRow extends StatelessWidget {
                     ),
                     Text(
                       '(${language.name})',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
                         color: AppColors.mutedText,
                       ),
@@ -246,10 +255,7 @@ class _LanguageRow extends StatelessWidget {
                   ),
                 )
               else
-                const Icon(
-                  Icons.chevron_right_rounded,
-                  color: AppColors.mutedText,
-                ),
+                Icon(Icons.chevron_right_rounded, color: AppColors.mutedText),
             ],
           ),
         ),

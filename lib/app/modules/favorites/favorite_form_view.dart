@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/language_selector_pair.dart';
@@ -58,7 +59,8 @@ class _FavoriteFormViewState extends State<FavoriteFormView> {
 
   Future<void> _pickLanguage({required bool isSource}) async {
     final currentName = isSource ? _sourceLanguage : _targetLanguage;
-    final current = LanguageModel.findByNameOrCode(currentName) ??
+    final current =
+        LanguageModel.findByNameOrCode(currentName) ??
         LanguageModel.byCode(isSource ? 'en' : 'id');
     final picked = await Get.toNamed(
       Routes.languageSelection,
@@ -121,6 +123,7 @@ class _FavoriteFormViewState extends State<FavoriteFormView> {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     final favoritesController = Get.find<FavoritesController>();
     final isEdit = _editing != null;
 
@@ -149,13 +152,13 @@ class _FavoriteFormViewState extends State<FavoriteFormView> {
                       children: [
                         Text(
                           isEdit ? 'Edit favorite' : 'Add favorite',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w800,
                             color: AppColors.ink900,
                           ),
                         ),
-                        const Text(
+                        Text(
                           'Keep this phrase ready for later.',
                           style: TextStyle(
                             fontSize: 12,
@@ -168,7 +171,7 @@ class _FavoriteFormViewState extends State<FavoriteFormView> {
                 ],
               ),
               const SizedBox(height: AppSpacing.md),
-              const Text(
+              Text(
                 'Phrase details',
                 style: TextStyle(
                   fontSize: 22,
@@ -200,7 +203,7 @@ class _FavoriteFormViewState extends State<FavoriteFormView> {
                 onTapTarget: () => _pickLanguage(isSource: false),
               ),
               const SizedBox(height: AppSpacing.lg),
-              const Text(
+              Text(
                 'Category',
                 style: TextStyle(
                   fontSize: 14,
@@ -229,8 +232,9 @@ class _FavoriteFormViewState extends State<FavoriteFormView> {
                     labelStyle: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color:
-                          selected ? AppColors.accentOrange : AppColors.ink950,
+                      color: selected
+                          ? AppColors.accentOrange
+                          : AppColors.ink950,
                     ),
                   );
                 }).toList(),
@@ -255,7 +259,7 @@ class _FavoriteFormViewState extends State<FavoriteFormView> {
               Center(
                 child: TextButton(
                   onPressed: () => Get.back(),
-                  child: const Text(
+                  child: Text(
                     'Cancel',
                     style: TextStyle(
                       fontSize: 14,
@@ -288,6 +292,7 @@ class _FormInputCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
@@ -300,7 +305,7 @@ class _FormInputCard extends StatelessWidget {
         children: [
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w600,
               color: AppColors.mutedText,
@@ -311,7 +316,7 @@ class _FormInputCard extends StatelessWidget {
             controller: controller,
             maxLines: 3,
             minLines: 2,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w600,
               color: AppColors.ink900,

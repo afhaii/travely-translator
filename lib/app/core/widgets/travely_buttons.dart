@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 
@@ -20,6 +21,7 @@ class TravelyPrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     final enabled = onPressed != null && !isLoading;
 
     return SizedBox(
@@ -37,7 +39,7 @@ class TravelyPrimaryButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
         ),
         child: isLoading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 20,
                 height: 20,
                 child: CircularProgressIndicator(
@@ -92,6 +94,7 @@ class TravelySoftButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return SizedBox(
       width: double.infinity,
       height: height,
@@ -145,6 +148,7 @@ class TravelyOutlinedButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return SizedBox(
       height: 48,
       child: OutlinedButton(
@@ -152,7 +156,7 @@ class TravelyOutlinedButton extends StatelessWidget {
         style: OutlinedButton.styleFrom(
           backgroundColor: AppColors.surfaceWhite,
           foregroundColor: AppColors.ink900,
-          side: const BorderSide(color: AppColors.accentOrange, width: 1.4),
+          side: BorderSide(color: AppColors.accentOrange, width: 1.4),
           shape: RoundedRectangleBorder(borderRadius: AppRadius.pillAll),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
         ),
@@ -183,15 +187,13 @@ class TravelyOutlinedButton extends StatelessWidget {
 
 /// Dark progress pill matching `State — Translation Loading.png` (`Translating...` + 3 dots).
 class TravelyLoadingPill extends StatelessWidget {
-  const TravelyLoadingPill({
-    super.key,
-    this.label = 'Translating...',
-  });
+  const TravelyLoadingPill({super.key, this.label = 'Translating...'});
 
   final String label;
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Container(
       width: double.infinity,
       height: 54,
@@ -205,14 +207,14 @@ class TravelyLoadingPill extends StatelessWidget {
         children: [
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.surfaceWhite,
               fontSize: 15,
               fontWeight: FontWeight.w600,
             ),
           ),
           Row(
-            children: const [
+            children: [
               _Dot(color: AppColors.accentOrange),
               SizedBox(width: 6),
               _Dot(color: AppColors.accentWarm),
@@ -232,6 +234,7 @@ class _Dot extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Container(
       width: 9,
       height: 9,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 
@@ -16,6 +17,7 @@ class TravelyBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return SafeArea(
       top: false,
       child: Padding(
@@ -87,6 +89,7 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     final color = selected ? AppColors.accentOrange : AppColors.mutedText;
 
     return Expanded(
@@ -98,11 +101,7 @@ class _NavItem extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                selected ? activeIcon : icon,
-                size: 22,
-                color: color,
-              ),
+              Icon(selected ? activeIcon : icon, size: 22, color: color),
               const SizedBox(height: 4),
               Text(
                 label,
