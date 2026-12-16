@@ -44,6 +44,9 @@ void main() {
         initialRoute: Routes.login,
         initialBinding: InitialBinding(
           favoriteService: LocalFavoriteService(seedStarterPhrases: false),
+          translatorService: MockTranslatorService(),
+          ocrService: MockOcrService(),
+          ttsService: MockTtsService(),
         ),
       ),
     );
@@ -92,6 +95,9 @@ void main() {
         initialRoute: Routes.main,
         initialBinding: InitialBinding(
           favoriteService: LocalFavoriteService(seedStarterPhrases: false),
+          translatorService: MockTranslatorService(),
+          ocrService: MockOcrService(),
+          ttsService: MockTtsService(),
         ),
       ),
     );
@@ -167,7 +173,11 @@ void main() {
     await tester.pumpWidget(
       TravelyApp(
         initialRoute: Routes.main,
-        initialBinding: InitialBinding(ttsService: MockTtsService()),
+        initialBinding: InitialBinding(
+          translatorService: MockTranslatorService(),
+          ocrService: MockOcrService(),
+          ttsService: MockTtsService(),
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -210,6 +220,9 @@ void main() {
         initialRoute: Routes.main,
         initialBinding: InitialBinding(
           favoriteService: LocalFavoriteService(seedStarterPhrases: false),
+          translatorService: MockTranslatorService(),
+          ocrService: MockOcrService(),
+          ttsService: MockTtsService(),
         ),
       ),
     );
