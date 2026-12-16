@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/status_banner.dart';
@@ -14,6 +15,7 @@ class OcrView extends GetView<OcrController> {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Scaffold(
       backgroundColor: AppColors.surfaceCream,
       body: SafeArea(
@@ -52,14 +54,14 @@ class OcrView extends GetView<OcrController> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const CircleAvatar(
+                          CircleAvatar(
                             radius: 4,
                             backgroundColor: AppColors.accentOrange,
                           ),
                           const SizedBox(width: 6),
                           Text(
                             controller.statusLabel.value,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: AppColors.ink900,
@@ -73,16 +75,38 @@ class OcrView extends GetView<OcrController> {
               ),
               const SizedBox(height: AppSpacing.md),
               Text(
-                'Scan &\ntranslate.',
+                'Translate a sign.',
                 style: Theme.of(context).textTheme.displayLarge,
               ),
               const SizedBox(height: AppSpacing.xs),
-              const Text(
-                'Point your camera at a sign, menu, or note.',
+              Text(
+                'Take a photo or choose one from your gallery.',
                 style: TextStyle(fontSize: 15, color: AppColors.mutedText),
               ),
               const SizedBox(height: AppSpacing.lg),
               _OcrPreviewCard(controller: controller),
+              const SizedBox(height: AppSpacing.md),
+              Row(
+                children: [
+                  Expanded(
+                    child: TravelyPrimaryButton(
+                      key: const Key('ocr_camera_button'),
+                      icon: Icons.camera_alt_outlined,
+                      label: 'Take photo',
+                      onPressed: () => controller.scan(OcrSource.camera),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: TravelyOutlinedButton(
+                      key: const Key('ocr_gallery_button'),
+                      icon: Icons.photo_library_outlined,
+                      label: 'Gallery',
+                      onPressed: () => controller.scan(OcrSource.gallery),
+                    ),
+                  ),
+                ],
+              ),
               const SizedBox(height: AppSpacing.md),
               Container(
                 width: double.infinity,
@@ -95,8 +119,8 @@ class OcrView extends GetView<OcrController> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'RECOGNIZED TEXT',
+                    Text(
+                      'TEXT FOUND',
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
@@ -109,13 +133,13 @@ class OcrView extends GetView<OcrController> {
                       controller: controller.textController,
                       maxLines: 3,
                       minLines: 2,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                         color: AppColors.ink900,
                       ),
                       decoration: const InputDecoration(
-                        hintText: 'Extracted text appears here (editable)',
+                        hintText: 'Recognized text appears here (editable)',
                         border: InputBorder.none,
                         enabledBorder: InputBorder.none,
                         focusedBorder: InputBorder.none,
@@ -125,7 +149,7 @@ class OcrView extends GetView<OcrController> {
                     Obx(
                       () => Text(
                         '${controller.detectedLanguageName.value} · ${controller.sourceLabel.value}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           color: AppColors.mutedText,
                         ),
@@ -148,22 +172,8 @@ class OcrView extends GetView<OcrController> {
               const SizedBox(height: AppSpacing.md),
               TravelyPrimaryButton(
                 key: const Key('ocr_translate_button'),
-                label: 'Translate text',
+                label: 'Translate this text',
                 onPressed: controller.sendToTranslator,
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              TravelySoftButton(
-                key: const Key('ocr_camera_button'),
-                icon: Icons.camera_alt_outlined,
-                label: 'Capture with camera',
-                onPressed: () => controller.scan(OcrSource.camera),
-              ),
-              const SizedBox(height: AppSpacing.xs + 2),
-              TravelySoftButton(
-                key: const Key('ocr_gallery_button'),
-                icon: Icons.photo_library_outlined,
-                label: 'Pick from gallery',
-                onPressed: () => controller.scan(OcrSource.gallery),
               ),
             ],
           ),
@@ -179,12 +189,14 @@ class _OcrPreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: AppColors.darkPanel,
+        color: AppColors.surfaceWhite,
         borderRadius: AppRadius.lgAll,
+        border: Border.all(color: AppColors.surfaceBorder),
       ),
       child: Column(
         children: [
@@ -193,7 +205,7 @@ class _OcrPreviewCard extends StatelessWidget {
             height: 150,
             padding: const EdgeInsets.all(AppSpacing.md),
             decoration: BoxDecoration(
-              color: const Color(0xFF2D2B28),
+              color: AppColors.surfaceSoft,
               borderRadius: AppRadius.mdAll,
               border: Border.all(
                 color: AppColors.accentOrange.withValues(alpha: 0.7),
@@ -203,7 +215,7 @@ class _OcrPreviewCard extends StatelessWidget {
             child: Center(
               child: Obx(() {
                 if (controller.isScanning.value) {
-                  return const CircularProgressIndicator(
+                  return CircularProgressIndicator(
                     color: AppColors.accentOrange,
                   );
                 }
@@ -218,7 +230,9 @@ class _OcrPreviewCard extends StatelessWidget {
                     borderRadius: AppRadius.mdAll,
                   ),
                   child: Text(
-                    text.isEmpty ? 'Tap Camera or Gallery to extract text' : text,
+                    text.isEmpty
+                        ? 'Tap Camera or Gallery to extract text'
+                        : text,
                     textAlign: TextAlign.center,
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
@@ -245,17 +259,14 @@ class _OcrPreviewCard extends StatelessWidget {
             child: Obx(
               () => Row(
                 children: [
-                  const CircleAvatar(
-                    radius: 5,
-                    backgroundColor: AppColors.ink900,
-                  ),
+                  CircleAvatar(radius: 5, backgroundColor: AppColors.ink900),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       '${controller.statusLabel.value} · ${controller.detectedLanguageName.value}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.ink900,

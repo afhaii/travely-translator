@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/language_selector_pair.dart';
@@ -8,7 +9,6 @@ import '../../core/widgets/travely_buttons.dart';
 import '../../core/widgets/travely_logo.dart';
 import '../../data/models/language_model.dart';
 import '../../routes/app_routes.dart';
-import '../auth/auth_controller.dart';
 import '../favorites/favorites_controller.dart';
 import 'translator_controller.dart';
 
@@ -19,7 +19,7 @@ class TranslatorView extends GetView<TranslatorController> {
 
   @override
   Widget build(BuildContext context) {
-    final authController = Get.find<AuthController>();
+    AppColors.syncWith(context);
 
     return SafeArea(
       bottom: false,
@@ -34,42 +34,41 @@ class TranslatorView extends GetView<TranslatorController> {
           final state = controller.uiState.value;
           final source = controller.sourceLanguage.value;
           final target = controller.targetLanguage.value;
-          final user = authController.currentUser.value;
-
-          final (String headerSub, String heroTitle, String heroBody) =
-              switch (state) {
+          final (
+            String headerSub,
+            String heroTitle,
+            String heroBody,
+          ) = switch (state) {
             TranslatorUiState.emptyInput => (
-                'Add a phrase to translate.',
-                'Start with a phrase.',
-                'Type what you need to say, then we’ll do the rest.',
-              ),
+              'TRAVEL PHRASE TRANSLATOR',
+              'Translate a phrase',
+              'Type a phrase or scan text from a photo.',
+            ),
             TranslatorUiState.loading => (
-                'Working on your translation.',
-                'One moment.',
-                'Your phrase is being translated on device.',
-              ),
+              'TRANSLATING',
+              'Working on it',
+              'Your phrase is being translated on this device.',
+            ),
             TranslatorUiState.success => (
-                'Your translation is ready.',
-                'Good to go.',
-                'Keep the phrase handy for your next stop.',
-              ),
+              'TRANSLATION READY',
+              'Your translation',
+              'Listen, copy, or save it for your trip.',
+            ),
             TranslatorUiState.unsupportedLanguage => (
-                'Choose another language pair.',
-                'That language is\nnot supported yet.',
-                'We’ll keep your phrase safe while you choose a supported option.',
-              ),
+              'LANGUAGE UNAVAILABLE',
+              'Choose another pair',
+              'Select a supported language to continue.',
+            ),
             TranslatorUiState.failure => (
-                'We couldn’t finish that translation.',
-                'Let’s try again.',
-                'Your phrase is still here. Check your connection and retry.',
-              ),
+              'TRANSLATION FAILED',
+              'Try again',
+              'Your phrase is still here. Check your connection.',
+            ),
             TranslatorUiState.idle => (
-                user != null
-                    ? 'Signed in as ${user.name}'
-                    : 'Translate a phrase for your next stop.',
-                'Say it.\nGet there.',
-                'Your pocket guide for the words between here and there.',
-              ),
+              'TRAVEL PHRASE TRANSLATOR',
+              'Translate a phrase',
+              'Type a phrase or scan text from a photo.',
+            ),
           };
 
           return Column(
@@ -83,14 +82,11 @@ class TranslatorView extends GetView<TranslatorController> {
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
-              Text(
-                heroTitle,
-                style: Theme.of(context).textTheme.displayLarge,
-              ),
+              Text(heroTitle, style: Theme.of(context).textTheme.displayLarge),
               const SizedBox(height: AppSpacing.xs),
               Text(
                 heroBody,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 15,
                   height: 22 / 15,
                   color: AppColors.mutedText,
@@ -195,25 +191,25 @@ class TranslatorView extends GetView<TranslatorController> {
     return switch (state) {
       TranslatorUiState.loading => const TravelyLoadingPill(),
       TranslatorUiState.emptyInput => TravelyPrimaryButton(
-          key: const Key('translate_button'),
-          label: 'Translate',
-          onPressed: null,
-        ),
+        key: const Key('translate_button'),
+        label: 'Translate',
+        onPressed: null,
+      ),
       TranslatorUiState.unsupportedLanguage => TravelyPrimaryButton(
-          key: const Key('choose_another_language_button'),
-          label: 'Choose another',
-          onPressed: () => _openLanguagePicker(isSource: false),
-        ),
+        key: const Key('choose_another_language_button'),
+        label: 'Choose another',
+        onPressed: () => _openLanguagePicker(isSource: false),
+      ),
       TranslatorUiState.failure => TravelyPrimaryButton(
-          key: const Key('retry_translate_button'),
-          label: 'Try again',
-          onPressed: () => controller.translate(context: context),
-        ),
+        key: const Key('retry_translate_button'),
+        label: 'Try again',
+        onPressed: () => controller.translate(context: context),
+      ),
       _ => TravelyPrimaryButton(
-          key: const Key('translate_button'),
-          label: 'Translate',
-          onPressed: () => controller.translate(context: context),
-        ),
+        key: const Key('translate_button'),
+        label: 'Translate',
+        onPressed: () => controller.translate(context: context),
+      ),
     };
   }
 
@@ -268,6 +264,7 @@ class _HeaderScanButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Material(
       color: AppColors.surfaceSoft,
       borderRadius: AppRadius.pillAll,
@@ -275,7 +272,7 @@ class _HeaderScanButton extends StatelessWidget {
         key: const Key('open_ocr_button'),
         onTap: onTap,
         borderRadius: AppRadius.pillAll,
-        child: const Padding(
+        child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -303,16 +300,14 @@ class _HeaderScanButton extends StatelessWidget {
 }
 
 class _PhraseInputCard extends StatelessWidget {
-  const _PhraseInputCard({
-    required this.controller,
-    required this.hasError,
-  });
+  const _PhraseInputCard({required this.controller, required this.hasError});
 
   final TranslatorController controller;
   final bool hasError;
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
@@ -328,7 +323,7 @@ class _PhraseInputCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Text(
+              Text(
                 'Your phrase',
                 style: TextStyle(
                   fontSize: 12,
@@ -344,7 +339,7 @@ class _PhraseInputCard extends StatelessWidget {
                 return GestureDetector(
                   key: const Key('clear_input_button'),
                   onTap: controller.clearInput,
-                  child: const Text(
+                  child: Text(
                     'Clear',
                     style: TextStyle(
                       fontSize: 12,
@@ -362,7 +357,7 @@ class _PhraseInputCard extends StatelessWidget {
             maxLines: 4,
             minLines: 3,
             maxLength: TranslatorController.maxCharacters,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 16,
               height: 22 / 16,
               fontWeight: FontWeight.w500,
@@ -406,13 +401,13 @@ class _PhraseInputCard extends StatelessWidget {
                             'sourceText': text,
                             'translatedText':
                                 controller.translatedText.value.isNotEmpty
-                                    ? controller.translatedText.value
-                                    : text,
+                                ? controller.translatedText.value
+                                : text,
                             'sourceLanguage': controller.sourceLanguage.value,
                             'targetLanguage':
                                 controller.translatedText.value.isNotEmpty
-                                    ? controller.targetLanguage.value
-                                    : controller.sourceLanguage.value,
+                                ? controller.targetLanguage.value
+                                : controller.sourceLanguage.value,
                           },
                         ),
                       );
@@ -424,7 +419,7 @@ class _PhraseInputCard extends StatelessWidget {
               Obx(
                 () => Text(
                   '${controller.charCount.value} / ${TranslatorController.maxCharacters}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
                     color: AppColors.mutedText,
@@ -453,6 +448,7 @@ class _MiniToolChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return InkWell(
       onTap: onTap,
       borderRadius: AppRadius.pillAll,
@@ -469,7 +465,7 @@ class _MiniToolChip extends StatelessWidget {
             const SizedBox(width: 5),
             Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
                 color: AppColors.ink950,
@@ -488,10 +484,11 @@ class _QuickPhraseRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           'Try: restaurant · transport · hotel',
           style: TextStyle(
             fontSize: 12,
@@ -511,11 +508,11 @@ class _QuickPhraseRow extends StatelessWidget {
               return ActionChip(
                 onPressed: () => onPick(phrase),
                 backgroundColor: AppColors.surfaceWhite,
-                side: const BorderSide(color: AppColors.surfaceBorder),
+                side: BorderSide(color: AppColors.surfaceBorder),
                 shape: RoundedRectangleBorder(borderRadius: AppRadius.pillAll),
                 label: Text(
                   phrase,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: AppColors.ink950,
@@ -551,6 +548,7 @@ class _TranslationResultCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.md + 2),
@@ -567,7 +565,7 @@ class _TranslationResultCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   'TRANSLATED TO ${targetLanguage.name.toUpperCase()}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.6,
@@ -579,17 +577,14 @@ class _TranslationResultCard extends StatelessWidget {
                 key: const Key('result_speak_button'),
                 onPressed: onSpeak,
                 tooltip: 'Listen to pronunciation',
-                icon: const Icon(
-                  Icons.volume_up_rounded,
-                  color: AppColors.ink900,
-                ),
+                icon: Icon(Icons.volume_up_rounded, color: AppColors.ink900),
               ),
             ],
           ),
           const SizedBox(height: 4),
           Text(
             translatedText,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 22,
               height: 28 / 22,
               fontWeight: FontWeight.w800,
@@ -599,10 +594,7 @@ class _TranslationResultCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             sourceText,
-            style: const TextStyle(
-              fontSize: 13,
-              color: AppColors.mutedText,
-            ),
+            style: TextStyle(fontSize: 13, color: AppColors.mutedText),
           ),
           const SizedBox(height: AppSpacing.md),
           Row(
@@ -654,6 +646,7 @@ class _ResultActionPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Material(
       color: backgroundColor,
       borderRadius: AppRadius.pillAll,

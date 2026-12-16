@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 
@@ -26,6 +27,7 @@ class LanguageSelectorPair extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Column(
       children: [
         Row(
@@ -61,7 +63,7 @@ class LanguageSelectorPair extends StatelessWidget {
                 child: InkWell(
                   onTap: onSwap,
                   customBorder: const CircleBorder(),
-                  child: const SizedBox(
+                  child: SizedBox(
                     width: 44,
                     height: 44,
                     child: Icon(
@@ -95,6 +97,7 @@ class _LanguageCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Material(
       color: AppColors.surfaceWhite,
       borderRadius: AppRadius.mdAll,
@@ -133,7 +136,7 @@ class _LanguageCard extends StatelessWidget {
                   children: [
                     Text(
                       label,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w500,
                         color: AppColors.mutedText,
@@ -142,7 +145,7 @@ class _LanguageCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       value,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
                         height: 18 / 14,
                         fontWeight: FontWeight.w700,
@@ -155,7 +158,7 @@ class _LanguageCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 4),
-              const Icon(
+              Icon(
                 Icons.keyboard_arrow_down_rounded,
                 size: 18,
                 color: AppColors.mutedText,

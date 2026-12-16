@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 
@@ -47,6 +48,7 @@ class TravelyConfirmationDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.syncWith(context);
     return Dialog(
       backgroundColor: AppColors.surfaceWhite,
       shape: RoundedRectangleBorder(borderRadius: AppRadius.lgAll),
@@ -59,7 +61,7 @@ class TravelyConfirmationDialog extends StatelessWidget {
           children: [
             Text(
               title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 22,
                 height: 28 / 22,
                 fontWeight: FontWeight.w800,
@@ -69,7 +71,7 @@ class TravelyConfirmationDialog extends StatelessWidget {
             const SizedBox(height: AppSpacing.xs),
             Text(
               description,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14,
                 height: 20 / 14,
                 color: AppColors.mutedText,
@@ -135,7 +137,7 @@ class TravelyConfirmationDialog extends StatelessWidget {
               const SizedBox(height: AppSpacing.sm),
               Text(
                 footnote!,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w500,
                   color: AppColors.mutedText,
