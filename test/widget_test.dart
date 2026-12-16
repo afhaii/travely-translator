@@ -34,6 +34,32 @@ void main() {
     });
   }
 
+  testWidgets('SplashView centers brand logo and title horizontally', (
+    tester,
+  ) async {
+    setMobileViewport(tester);
+
+    await tester.pumpWidget(
+      TravelyApp(
+        initialRoute: Routes.splash,
+        initialBinding: InitialBinding(
+          favoriteService: LocalFavoriteService(seedStarterPhrases: false),
+          translatorService: MockTranslatorService(),
+          ocrService: MockOcrService(),
+          ttsService: MockTtsService(),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    final titleCenter = tester.getCenter(find.text('Travely'));
+    expect(titleCenter.dx, closeTo(195.0, 2.0));
+
+    // Allow splash bootstrap timer to complete cleanly before widget disposal.
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('TC-01 to TC-03: Login validation, error, and valid sign-in', (
     tester,
   ) async {
@@ -44,12 +70,15 @@ void main() {
         initialRoute: Routes.login,
         initialBinding: InitialBinding(
           favoriteService: LocalFavoriteService(seedStarterPhrases: false),
+          translatorService: MockTranslatorService(),
+          ocrService: MockOcrService(),
+          ttsService: MockTtsService(),
         ),
       ),
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Welcome back.'), findsOneWidget);
+    expect(find.text('Selamat datang kembali'), findsOneWidget);
 
     // TC-03: Empty login validation
     await tester.ensureVisible(find.byKey(const Key('login_submit_button')));
@@ -79,7 +108,7 @@ void main() {
     await tester.tap(find.byKey(const Key('login_submit_button')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Say it.\nGet there.'), findsOneWidget);
+    expect(find.text('Translate a phrase'), findsOneWidget);
   });
 
   testWidgets('TC-06 to TC-08: Empty input validation and English -> Indonesian translation', (
@@ -92,6 +121,9 @@ void main() {
         initialRoute: Routes.main,
         initialBinding: InitialBinding(
           favoriteService: LocalFavoriteService(seedStarterPhrases: false),
+          translatorService: MockTranslatorService(),
+          ocrService: MockOcrService(),
+          ttsService: MockTtsService(),
         ),
       ),
     );
@@ -114,7 +146,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpAndSettle();
 
-    expect(find.text('Good to go.'), findsOneWidget);
+    expect(find.text('Your translation'), findsOneWidget);
     expect(find.text('Di mana hotel terdekat?'), findsOneWidget);
   });
 
@@ -137,7 +169,7 @@ void main() {
     await tester.tap(find.byKey(const Key('open_ocr_button')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Scan &\ntranslate.'), findsOneWidget);
+    expect(find.text('Translate a sign.'), findsOneWidget);
 
     // Scan from camera
     await tester.ensureVisible(find.byKey(const Key('ocr_camera_button')));
@@ -167,7 +199,11 @@ void main() {
     await tester.pumpWidget(
       TravelyApp(
         initialRoute: Routes.main,
-        initialBinding: InitialBinding(ttsService: MockTtsService()),
+        initialBinding: InitialBinding(
+          translatorService: MockTranslatorService(),
+          ocrService: MockOcrService(),
+          ttsService: MockTtsService(),
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -210,6 +246,9 @@ void main() {
         initialRoute: Routes.main,
         initialBinding: InitialBinding(
           favoriteService: LocalFavoriteService(seedStarterPhrases: false),
+          translatorService: MockTranslatorService(),
+          ocrService: MockOcrService(),
+          ttsService: MockTtsService(),
         ),
       ),
     );
@@ -310,6 +349,6 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Welcome back.'), findsOneWidget);
+    expect(find.text('Selamat datang kembali'), findsOneWidget);
   });
 }

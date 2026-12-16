@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 import '../core/config/app_config.dart';
@@ -43,9 +44,15 @@ class InitialBinding extends Bindings {
             : ApiAuthService(tokenStorage: tokenStorage));
     Get.put<AuthService>(resolvedAuth, permanent: true);
 
+    final supportsMlKit =
+        !kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.android ||
+            defaultTargetPlatform == TargetPlatform.iOS);
+    final shouldUseMockMl = AppConfig.useMockMl || !supportsMlKit;
+
     final resolvedTranslator =
         translatorService ??
-        (AppConfig.useMockMl
+        (shouldUseMockMl
             ? MockTranslatorService()
             : GoogleMlKitTranslatorService());
 
@@ -60,7 +67,7 @@ class InitialBinding extends Bindings {
 
     final resolvedOcr =
         ocrService ??
-        (AppConfig.useMockMl ? MockOcrService() : GoogleMlKitOcrService());
+        (shouldUseMockMl ? MockOcrService() : GoogleMlKitOcrService());
     Get.put<OcrService>(resolvedOcr, permanent: true);
     Get.put<TtsService>(ttsService ?? FlutterTtsService(), permanent: true);
 

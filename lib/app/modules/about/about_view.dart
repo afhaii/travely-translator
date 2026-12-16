@@ -60,12 +60,13 @@ class AboutView extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
             Obx(() {
               final darkMode = themeController.isDark.value;
-              return Container(
-                decoration: BoxDecoration(
-                  color: AppColors.surfaceWhite,
+              return Material(
+                color: AppColors.surfaceWhite,
+                shape: RoundedRectangleBorder(
                   borderRadius: AppRadius.lgAll,
-                  border: Border.all(color: AppColors.surfaceBorder),
+                  side: BorderSide(color: AppColors.surfaceBorder),
                 ),
+                clipBehavior: Clip.antiAlias,
                 child: SwitchListTile(
                   key: const Key('theme_mode_switch'),
                   value: darkMode,

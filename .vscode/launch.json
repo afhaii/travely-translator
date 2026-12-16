@@ -2,12 +2,22 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Travely • API lokal (Android Emulator)",
+      "name": "Travely • ML Kit Asli (Demo Lokal)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/main.dart",
+      "toolArgs": [
+        "--dart-define=USE_MOCK_ML=false"
+      ]
+    },
+    {
+      "name": "Travely • ML Kit + API Lokal",
       "type": "dart",
       "request": "launch",
       "program": "lib/main.dart",
       "toolArgs": [
         "--dart-define=USE_MOCK_API=false",
+        "--dart-define=USE_MOCK_ML=false",
         "--dart-define=API_BASE_URL=http://10.0.2.2:8080"
       ]
     }

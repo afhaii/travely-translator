@@ -180,7 +180,18 @@ class TranslatorController extends GetxController {
         );
         if (shouldDownload) {
           uiState.value = TranslatorUiState.loading;
-          await _translatorService.downloadModel(e.languageCode);
+          try {
+            await _translatorService.downloadModel(e.languageCode);
+          } on AppException catch (downloadError) {
+            uiState.value = TranslatorUiState.failure;
+            errorMessage.value = downloadError.message;
+            return;
+          } catch (_) {
+            uiState.value = TranslatorUiState.failure;
+            errorMessage.value =
+                'Could not download ${e.languageName} model. Check your internet connection.';
+            return;
+          }
           if (activeContext.mounted) {
             await translate(context: activeContext);
           } else {
