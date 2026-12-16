@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../phrase_search_field.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../data/models/language_model.dart';
@@ -87,25 +89,11 @@ class _LanguageSelectionViewState extends State<LanguageSelectionView> {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              child: TextField(
-                key: const Key('language_search_field'),
+              child: PhraseSearchField(
+                fieldKey: const Key('language_search_field'),
                 controller: _searchController,
                 onChanged: (value) => setState(() => _query = value),
-                decoration: InputDecoration(
-                  hintText: 'Search language',
-                  prefixIcon: Icon(
-                    Icons.search_rounded,
-                    color: AppColors.mutedText,
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: AppRadius.pillAll,
-                    borderSide: BorderSide(color: AppColors.surfaceBorder),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: AppRadius.pillAll,
-                    borderSide: BorderSide(color: AppColors.surfaceBorder),
-                  ),
-                ),
+                hint: 'Search language',
               ),
             ),
             const SizedBox(height: AppSpacing.md),

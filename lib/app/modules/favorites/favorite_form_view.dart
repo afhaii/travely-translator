@@ -116,9 +116,15 @@ class _FavoriteFormViewState extends State<FavoriteFormView> {
       );
     }
 
-    if (ok && mounted) {
-      Get.back(result: true);
+    if (!mounted) return;
+    if (!ok) {
+      setState(
+        () => _validationError =
+            controller.errorMessage.value ?? 'Could not save phrase.',
+      );
+      return;
     }
+    Get.back(result: true);
   }
 
   @override

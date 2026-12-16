@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+
 import '../../data/models/favorite_phrase.dart';
 import '../../data/services/app_exception.dart';
 import '../../data/services/favorite_service.dart';
@@ -15,6 +16,7 @@ class FavoritesController extends GetxController {
   final FavoriteService _favoriteService;
   final AuthController _authController;
 
+  int _loadVersion = 0;
   final searchController = TextEditingController();
 
   final RxList<FavoritePhrase> allFavorites = <FavoritePhrase>[].obs;
@@ -59,6 +61,7 @@ class FavoritesController extends GetxController {
   }
 
   Future<void> loadFavorites() async {
+    final version = ++_loadVersion;
     if (_activeUserId <= 0) {
       allFavorites.clear();
       return;
@@ -68,7 +71,7 @@ class FavoritesController extends GetxController {
     errorMessage.value = null;
     try {
       final items = await _favoriteService.getFavorites(userId: _activeUserId);
-      allFavorites.assignAll(items);
+      if (version == _loadVersion) allFavorites.assignAll(items);
     } on UnauthorizedException {
       await _authController.logout();
     } on AppException catch (e) {
@@ -76,7 +79,7 @@ class FavoritesController extends GetxController {
     } catch (_) {
       errorMessage.value = 'Unable to load saved phrases.';
     } finally {
-      isLoading.value = false;
+      if (version == _loadVersion) isLoading.value = false;
     }
   }
 
@@ -92,6 +95,7 @@ class FavoritesController extends GetxController {
       return false;
     }
 
+    if (isSaving.value) return false;
     isSaving.value = true;
     errorMessage.value = null;
     try {
@@ -103,7 +107,18 @@ class FavoritesController extends GetxController {
         targetLanguage: targetLanguage,
         category: category,
       );
-      allFavorites.insert(0, created);
+      // A pending refresh may still contain the list from before this save.
+      if (isLoading.value) {
+        await loadFavorites();
+      }
+      if (isClosed || created.userId != _activeUserId) return false;
+      allFavorites.value = [
+        created,
+        ...allFavorites.where((item) => item.id != created.id),
+      ];
+      searchController.clear();
+      searchQuery.value = '';
+      selectedCategory.value = FavoriteCategories.all;
       statusMessage.value = 'Your saved phrase is ready to use.';
       return true;
     } on UnauthorizedException {
@@ -130,6 +145,7 @@ class FavoritesController extends GetxController {
   }) async {
     if (_activeUserId <= 0) return false;
 
+    if (isSaving.value) return false;
     isSaving.value = true;
     errorMessage.value = null;
     try {

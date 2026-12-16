@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../phrase_search_field.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/confirmation_dialog.dart';
@@ -72,25 +74,11 @@ class FavoritesView extends GetView<FavoritesController> {
               ),
             ),
             const SizedBox(height: AppSpacing.md),
-            TextField(
-              key: const Key('favorites_search_field'),
+            PhraseSearchField(
+              fieldKey: const Key('favorites_search_field'),
               controller: controller.searchController,
               onChanged: controller.setSearchQuery,
-              decoration: InputDecoration(
-                hintText: 'Search saved phrases',
-                prefixIcon: Icon(
-                  Icons.search_rounded,
-                  color: AppColors.mutedText,
-                ),
-                border: OutlineInputBorder(
-                  borderRadius: AppRadius.pillAll,
-                  borderSide: BorderSide(color: AppColors.surfaceBorder),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: AppRadius.pillAll,
-                  borderSide: BorderSide(color: AppColors.surfaceBorder),
-                ),
-              ),
+              hint: 'Search saved phrases',
             ),
             const SizedBox(height: AppSpacing.md),
             SizedBox(
